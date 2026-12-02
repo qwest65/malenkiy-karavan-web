@@ -129,19 +129,31 @@ function drawMap(opts) {
   }
   if (o.walking >= 0) svg += `<path id="walkpath" d="${segmentD(o.walking)}" class="trail trail-draw"/>`;
 
-  /* дом — Троицк: въездная стела с названием города и значком Троши наверху */
-  svg += `<g class="home" transform="translate(${HOME.x} ${HOME.y})">
-    <ellipse cx="0" cy="40" rx="86" ry="18" fill="#fff" opacity=".95"/>
-    <rect x="-44" y="26" width="88" height="14" rx="3" fill="#b9ad97"/>
-    <rect x="-30" y="-120" width="60" height="148" rx="6" fill="#f3efe6" stroke="#b9ad97" stroke-width="3"/>
-    <rect x="-30" y="-120" width="12" height="148" fill="#c0392b" opacity=".85"/>
-    <rect x="18" y="-120" width="12" height="148" fill="#2a5caa" opacity=".85"/>
-    <rect x="-78" y="-38" width="156" height="40" rx="8" fill="#c0392b" stroke="#fff" stroke-width="3"/>
-    <text x="0" y="-9" text-anchor="middle" font-family="Rubik, Segoe UI, sans-serif" font-weight="900" font-size="27" fill="#fff" letter-spacing="2">ТРОИЦК</text>
-    <circle cx="0" cy="-150" r="42" fill="#fff" stroke="#f2c14e" stroke-width="5"/>
-    <clipPath id="badgeclip"><circle cx="0" cy="-150" r="38"/></clipPath>
-    <image href="assets/trosha_badge.png" x="-38" y="-188" width="76" height="76" clip-path="url(#badgeclip)" preserveAspectRatio="xMidYMid slice"/>
-    <text y="78" class="stop-l">${HOME.name}</text><text y="102" class="stop-n">${HOME.note}</text></g>`;
+  /* дом — Троицк: въездная стела (белая арка со шпилем и гербом, кирпичная стенка, «1743» и «ТРОИЦК») */
+  let bricks = '';
+  for (let r = 0; r < 3; r++) for (let x = -116 + (r % 2) * 9; x < 112; x += 18) bricks += `<rect x="${x}" y="${2 + r * 11}" width="16" height="9" rx="1"/>`;
+  svg += `<g class="home" transform="translate(${HOME.x} ${HOME.y}) scale(.86)">
+    <ellipse cx="0" cy="40" rx="140" ry="16" fill="#fff" opacity=".95"/>
+    <rect x="-118" y="0" width="236" height="36" fill="#c8683f"/>
+    <g fill="#d97b52">${bricks}</g>
+    <rect x="-118" y="-3" width="236" height="5" fill="#e59a75"/>
+    <rect x="-46" y="-70" width="16" height="106" fill="#c8683f"/><rect x="30" y="-70" width="16" height="106" fill="#b85d37"/>
+    <rect x="-48" y="-74" width="20" height="6" fill="#e59a75"/><rect x="28" y="-74" width="20" height="6" fill="#e59a75"/>
+    <path d="M-30 36 L-30 -112 L30 -112 L30 36 L18 36 L18 -64 A18 18 0 0 0 -18 -64 L-18 36Z" fill="#fbf8f1" stroke="#d8cfbf" stroke-width="2"/>
+    <path d="M18 36 L18 -64 A18 18 0 0 0 0 -82 L0 -112 L30 -112 L30 36Z" fill="#e9e2d5" opacity=".6"/>
+    <path d="M-18 36 L-18 -64 A18 18 0 0 1 18 -64 L18 36Z" fill="#cfe3f7"/>
+    <path d="M-36 -112 L36 -112 L32 -152 L-32 -152Z" fill="#fbf8f1" stroke="#d8cfbf" stroke-width="2"/>
+    <path d="M-10 -142 L10 -142 L10 -128 Q10 -120 0 -116 Q-10 -120 -10 -128Z" fill="#fff" stroke="#d4a72c" stroke-width="2.5"/>
+    <g fill="#c0392b"><rect x="-6.5" y="-139" width="2.4" height="7"/><rect x="-8.7" y="-136.8" width="6.8" height="2.4"/>
+      <rect x="4.1" y="-139" width="2.4" height="7"/><rect x="1.9" y="-136.8" width="6.8" height="2.4"/>
+      <rect x="-1.2" y="-130" width="2.4" height="7"/><rect x="-3.4" y="-127.8" width="6.8" height="2.4"/></g>
+    <rect x="-14" y="-160" width="28" height="8" fill="#fbf8f1" stroke="#d8cfbf" stroke-width="1.5"/>
+    <ellipse cx="0" cy="-163" rx="9" ry="4" fill="#2f3440"/>
+    <path d="M-7 -165 L7 -165 L2.5 -226 L0 -236 L-2.5 -226Z" fill="#fbf8f1" stroke="#d8cfbf" stroke-width="1.5"/>
+    <g font-family="Rubik, Segoe UI, sans-serif" font-weight="900" fill="#fff" stroke="#55708f" stroke-width="3" paint-order="stroke" stroke-linejoin="round">
+      <text x="-84" y="-4" text-anchor="middle" font-size="31">1743</text>
+      <text x="86" y="-4" text-anchor="middle" font-size="24">ТРОИЦК</text></g>
+    <text y="76" class="stop-l" style="font-size:26px">Троицк — ${HOME.note}</text></g>`;
 
   /* остановки */
   STOPS.forEach((s, i) => {

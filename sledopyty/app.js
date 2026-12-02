@@ -20,7 +20,7 @@ const store = {
 };
 
 /* ---------- карта и Троша ---------- */
-function troshaBox(pt) { return pt === HOME ? { x: pt.x - 200, y: pt.y - 120 } : { x: pt.x + 42, y: pt.y - 112 }; }
+function troshaBox(pt) { return pt === HOME ? { x: pt.x - 290, y: pt.y - 150 } : { x: pt.x + 42, y: pt.y - 112 }; }
 function placeTrosha(el, pt) { const b = troshaBox(pt); el.style.left = b.x + 'px'; el.style.top = b.y + 'px'; }
 
 /* spec: opened, target, at (точка), walk (номер отрезка), focus (номер остановки) */
@@ -172,7 +172,7 @@ function stopCard(s, question) {
   a.addEventListener('loadedmetadata', () => {
     if (!box.isConnected) return;
     audio = a;
-    box.innerHTML = '<button class="music-btn" id="mbtn">▶ Слушать</button>';
+    box.innerHTML = '<button class="music-btn" id="mbtn">▶ Слушать</button><div class="music-none">наигрыш в народном духе, сыгран на компьютере</div>';
     const b = $('mbtn');
     const sync = () => { b.classList.toggle('playing', !a.paused); b.textContent = a.paused ? '▶ Слушать' : '❚❚ Пауза'; };
     b.addEventListener('click', e => { e.stopPropagation(); a.paused ? a.play() : a.pause(); });
