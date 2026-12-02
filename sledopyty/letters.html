@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>Письма Троши — для печати</title>
+<link rel="stylesheet" href="fonts/rubik.css">
+<style>
+  @page { size: A4; margin: 14mm; }
+  body { font-family: 'Rubik', 'Segoe UI', Arial, sans-serif; color: #1d2b4a; margin: 0; background: #e8eef7; }
+  .bar { text-align: center; padding: 16px; font-size: 18px; }
+  .bar button { font: 700 18px 'Rubik', sans-serif; padding: 10px 24px; border-radius: 24px; border: 0; background: #c0392b; color: #fff; cursor: pointer; }
+  .letter { width: 182mm; min-height: 262mm; margin: 10mm auto; background: #fffdf6; padding: 16mm 18mm; box-sizing: border-box; border-radius: 6px; position: relative; page-break-after: always; box-shadow: 0 4px 16px rgba(0,0,0,.12); }
+  .letter::before { content: ''; position: absolute; left: 8mm; right: 8mm; top: 8mm; height: 3mm; background: repeating-linear-gradient(90deg, #c0392b 0 8mm, #fff 8mm 11mm, #2a5caa 11mm 19mm, #fff 19mm 22mm); }
+  .head { display: flex; align-items: center; gap: 8mm; margin-top: 6mm; }
+  .head img { width: 34mm; height: 34mm; border-radius: 50%; object-fit: cover; border: 2mm solid #c0392b; }
+  .head .d { font-size: 13pt; color: #6a7a96; }
+  .head .t { font-size: 22pt; font-weight: 800; color: #c0392b; }
+  .sym { float: right; margin: 4mm 0 4mm 8mm; }
+  p { font-size: 20pt; line-height: 1.5; margin: 10mm 0 0; }
+  .sign { text-align: right; font-size: 20pt; font-style: italic; font-weight: 600; margin-top: 10mm; }
+  .clue { margin-top: 12mm; font-size: 13pt; color: #6a7a96; border-top: 1px dashed #c9b98f; padding-top: 4mm; }
+  @media print { body { background: #fff; } .bar { display: none; } .letter { margin: 0 auto; box-shadow: none; } }
+</style>
+</head>
+<body>
+<div class="bar">Письма для воспитателя — по одному на лист А4. <button onclick="print()">Напечатать</button></div>
+<div id="out"></div>
+<script src="data.js"></script>
+<script src="map.js"></script>
+<script>
+document.getElementById('out').innerHTML = MEETINGS.map((m, i) => {
+  const s = m.type === 'stop' ? stopById(m.stop) : null;
+  return `<div class="letter"><div class="head"><img src="assets/trosha_badge.png" alt="">
+    <div><div class="d">Встреча ${i + 1} · ${m.date}, ${m.day}</div><div class="t">Письмо от Троши</div></div></div>
+    ${s ? `<div class="sym">${symbolSVG(s.clue, 150)}</div>` : ''}
+    <p>${LETTERS[i]}</p><div class="sign">${SIGNS[i]}</div>
+    <div class="clue">${s ? `В конверт вложить: <b>${s.clueName.toLowerCase()}</b>. На карте отметка появится после того, как дети объяснят, по какой подсказке узнали героев: ${s.ded} и ${s.girl} (${s.place}).`
+      : m.type === 'check' ? 'В конверт вложить: шесть перемешанных карточек-символов.' : m.family ? 'Последнее письмо — читается в начале семейной встречи.' : 'Письмо-приглашение: дети договариваются, кто что покажет на экскурсии.'}</div></div>`;
+}).join('');
+</script>
+</body>
+</html>

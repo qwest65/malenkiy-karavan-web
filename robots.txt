@@ -4,6 +4,7 @@ Disallow: /tests/
 Disallow: /tools/
 # Страница для занятия с интерактивной панелью — не для поиска.
 Disallow: /trosha/
+Disallow: /sledopyty/
 # Кусочки карты и служебный список файлов — не страницы, искать в них нечего.
 Disallow: /map/tiles/
 Disallow: /.deploy-manifest.json
@@ -14,6 +15,7 @@ Allow: /
 Disallow: /tests/
 Disallow: /tools/
 Disallow: /trosha/
+Disallow: /sledopyty/
 Disallow: /map/tiles/
 Disallow: /.deploy-manifest.json
 Clean-param: v

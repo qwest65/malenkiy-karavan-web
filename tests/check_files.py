@@ -83,29 +83,38 @@ shown = [re.sub(r"^[^\wА-Яа-яЁё]+", "", re.sub(r"<[^>]+>", "", q)).strip()
 if not faq or [q["name"] for q in faq["mainEntity"]] != shown:
     errors.append("вопросы в разметке FAQPage на главной (index.html) не совпадают с разделом «Вопросы и ответы»")
 
-# Архив для флешки «Троша на экране» должен совпадать с папкой trosha/ (после правки: python3 tools/make_trosha_zip.py).
+# Архивы для флешки («Троша на экране», «Следопыты Нового года») должны совпадать со своими папками
+# (после правки: python3 tools/make_trosha_zip.py или tools/make_sledopyty_zip.py).
 # В имени архива стоит метка содержимого, а ссылка на него в README обязана вести на актуальный файл.
 import hashlib
 import zipfile
-zips = sorted((ROOT / "trosha").glob("Trosha-na-ekrane-*.zip"))
-if len(zips) != 1:
-    errors.append(f"в trosha/ должен быть ровно один архив Trosha-na-ekrane-<метка>.zip, найдено {len(zips)} (python3 tools/make_trosha_zip.py)")
-else:
+
+
+def check_zip(folder, prefix, script):
+    fix = f"(python3 tools/{script})"
+    zips = sorted((ROOT / folder).glob(f"{prefix}-*.zip"))
+    if len(zips) != 1:
+        errors.append(f"в {folder}/ должен быть ровно один архив {prefix}-<метка>.zip, найдено {len(zips)} {fix}")
+        return
     zpath = zips[0]
     if hashlib.sha256(zpath.read_bytes()).hexdigest()[:8] not in zpath.name:
-        errors.append(f"метка в имени {zpath.name} не соответствует содержимому (python3 tools/make_trosha_zip.py)")
+        errors.append(f"метка в имени {zpath.name} не соответствует содержимому {fix}")
     if zpath.name not in (ROOT / "README.md").read_text(encoding="utf-8"):
-        errors.append(f"в README нет ссылки на {zpath.name} (python3 tools/make_trosha_zip.py)")
-    latest = json.loads((ROOT / "trosha/zip/latest.json").read_text(encoding="utf-8")).get("file")
+        errors.append(f"в README нет ссылки на {zpath.name} {fix}")
+    latest = json.loads((ROOT / f"{folder}/zip/latest.json").read_text(encoding="utf-8")).get("file")
     if latest != zpath.name:
-        errors.append(f"trosha/zip/latest.json указывает на {latest}, а архив называется {zpath.name} (python3 tools/make_trosha_zip.py)")
+        errors.append(f"{folder}/zip/latest.json указывает на {latest}, а архив называется {zpath.name} {fix}")
     with zipfile.ZipFile(zpath) as z:
         inside = {i.filename.split("/", 1)[1]: z.read(i) for i in z.infolist()}
-    for f in (ROOT / "trosha").rglob("*"):
-        rel = f.relative_to(ROOT / "trosha").as_posix()
+    for f in (ROOT / folder).rglob("*"):
+        rel = f.relative_to(ROOT / folder).as_posix()
         if f.is_file() and f != zpath and not rel.startswith("zip/") and inside.get(rel) != f.read_bytes():
-            errors.append(f"архив {zpath.name} устарел: {rel} (python3 tools/make_trosha_zip.py)")
+            errors.append(f"архив {zpath.name} устарел: {rel} {fix}")
             break
+
+
+check_zip("trosha", "Trosha-na-ekrane", "make_trosha_zip.py")
+check_zip("sledopyty", "Sledopyty-karta", "make_sledopyty_zip.py")
 
 if errors:
     print("\n".join(errors))

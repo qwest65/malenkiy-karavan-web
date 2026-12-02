@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>Карта-письмо Троше — А4 для семей</title>
+<link rel="stylesheet" href="fonts/rubik.css">
+<style>
+  @page { size: A4 landscape; margin: 8mm; }
+  body { font-family: 'Rubik', 'Segoe UI', Arial, sans-serif; color: #1d2b4a; margin: 0; background: #e8eef7; }
+  .bar { text-align: center; padding: 16px; font-size: 18px; }
+  .bar button { font: 700 18px 'Rubik', sans-serif; padding: 10px 24px; border-radius: 24px; border: 0; background: #c0392b; color: #fff; cursor: pointer; }
+  .sheet { width: 281mm; height: 194mm; margin: 0 auto 10mm; background: #fff; position: relative; overflow: hidden; box-shadow: 0 4px 16px rgba(0,0,0,.12); }
+  .sheet svg { position: absolute; left: 0; top: 0; width: 100%; height: 158mm; }
+  .river-l { font: italic 600 22px 'Rubik', sans-serif; fill: #4f86bd; }
+  .area-l { font: 700 26px 'Rubik', sans-serif; fill: #5b7598; letter-spacing: 6px; }
+  .stop-l { font: 800 30px 'Rubik', sans-serif; fill: #1d2b4a; text-anchor: middle; paint-order: stroke; stroke: #fff; stroke-width: 8px; }
+  .stop-n { font: 600 21px 'Rubik', sans-serif; fill: #5b3a22; text-anchor: middle; }
+  .trail-ghost { fill: none; stroke: #c0392b; stroke-width: 4; stroke-dasharray: 10 12; stroke-linecap: round; opacity: .6; }
+  .title { position: absolute; left: 8mm; top: 5mm; background: rgba(255,255,255,.92); padding: 2mm 5mm; border-radius: 6mm; font-size: 18pt; font-weight: 800; color: #c0392b; }
+  .write { position: absolute; left: 8mm; right: 8mm; bottom: 6mm; height: 30mm; font-size: 14pt; }
+  .write div { border-bottom: 1px solid #9db4cf; height: 9mm; margin-top: 1mm; }
+  .badge { position: absolute; right: 6mm; top: 4mm; width: 26mm; border-radius: 50%; }
+  @media print { body { background: #fff; } .bar { display: none; } .sheet { margin: 0; box-shadow: none; } }
+</style>
+</head>
+<body>
+<div class="bar">Семья вклеивает символы в пустые кружки и рисует свой маршрут. <button onclick="print()">Напечатать</button></div>
+<div class="sheet"><div id="map"></div><div class="title">Карта-письмо Троше</div><img class="badge" src="assets/trosha_badge.png" alt="">
+  <div class="write">Мы открыли… <div></div><div></div><div style="border:0">Семья: ____________________________</div></div></div>
+<script src="data.js"></script>
+<script src="map.js"></script>
+<script>document.getElementById('map').innerHTML = drawMap({ opened: 0, blank: true });</script>
+</body>
+</html>

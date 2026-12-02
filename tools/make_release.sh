@@ -23,6 +23,10 @@ ASSETS=()
 if ls trosha/Trosha-na-ekrane-*.zip >/dev/null 2>&1; then
   tmp="$(mktemp -d)"; cp trosha/Trosha-na-ekrane-*.zip "$tmp/Trosha-na-ekrane.zip"; ASSETS=("$tmp/Trosha-na-ekrane.zip")
 fi
+# так же — карта «Следопыты Нового года»: .../releases/latest/download/Sledopyty-karta.zip
+if ls sledopyty/Sledopyty-karta-*.zip >/dev/null 2>&1; then
+  tmp2="$(mktemp -d)"; cp sledopyty/Sledopyty-karta-*.zip "$tmp2/Sledopyty-karta.zip"; ASSETS+=("$tmp2/Sledopyty-karta.zip")
+fi
 gh release create "$tag" "${ASSETS[@]}" --target "$SHA" --latest --generate-notes --title "${tag#v} · $PR" \
-  --notes "$PR"$'\n\n'"Архив Троши для флешки: Trosha-na-ekrane.zip (в файлах ниже). Откатить сайт на эту версию: README, раздел «Версии и откат»."
+  --notes "$PR"$'\n\n'"Архивы для флешки: Trosha-na-ekrane.zip и Sledopyty-karta.zip (в файлах ниже). Откатить сайт на эту версию: README, раздел «Версии и откат»."
 echo "Создан релиз $tag"
