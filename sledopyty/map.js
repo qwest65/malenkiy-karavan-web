@@ -129,15 +129,19 @@ function drawMap(opts) {
   }
   if (o.walking >= 0) svg += `<path id="walkpath" d="${segmentD(o.walking)}" class="trail trail-draw"/>`;
 
-  /* дом — Троицк */
+  /* дом — Троицк: въездная стела с названием города и значком Троши наверху */
   svg += `<g class="home" transform="translate(${HOME.x} ${HOME.y})">
-    <ellipse cx="0" cy="34" rx="78" ry="18" fill="#fff" opacity=".9"/>
-    <rect x="-34" y="-10" width="68" height="44" fill="#f3efe6" stroke="#b9ad97" stroke-width="2"/>
-    <rect x="-12" y="-44" width="24" height="34" fill="#f3efe6" stroke="#b9ad97" stroke-width="2"/>
-    <path d="M-16 -44 Q0 -78 16 -44Z" fill="#2f8a5b"/><line x1="0" y1="-74" x2="0" y2="-90" stroke="#d8a72a" stroke-width="3"/><line x1="-6" y1="-84" x2="6" y2="-84" stroke="#d8a72a" stroke-width="3"/>
-    <path d="M-38 -10 Q-26 -32 -14 -10Z" fill="#2f8a5b"/><path d="M14 -10 Q26 -32 38 -10Z" fill="#2f8a5b"/>
-    <rect x="-7" y="12" width="14" height="22" rx="7" fill="#7a5a3a"/>
-    <text y="74" class="stop-l">${HOME.name}</text><text y="98" class="stop-n">${HOME.note}</text></g>`;
+    <ellipse cx="0" cy="40" rx="86" ry="18" fill="#fff" opacity=".95"/>
+    <rect x="-44" y="26" width="88" height="14" rx="3" fill="#b9ad97"/>
+    <rect x="-30" y="-120" width="60" height="148" rx="6" fill="#f3efe6" stroke="#b9ad97" stroke-width="3"/>
+    <rect x="-30" y="-120" width="12" height="148" fill="#c0392b" opacity=".85"/>
+    <rect x="18" y="-120" width="12" height="148" fill="#2a5caa" opacity=".85"/>
+    <rect x="-78" y="-38" width="156" height="40" rx="8" fill="#c0392b" stroke="#fff" stroke-width="3"/>
+    <text x="0" y="-9" text-anchor="middle" font-family="Rubik, Segoe UI, sans-serif" font-weight="900" font-size="27" fill="#fff" letter-spacing="2">ТРОИЦК</text>
+    <circle cx="0" cy="-150" r="42" fill="#fff" stroke="#f2c14e" stroke-width="5"/>
+    <clipPath id="badgeclip"><circle cx="0" cy="-150" r="38"/></clipPath>
+    <image href="assets/trosha_badge.png" x="-38" y="-188" width="76" height="76" clip-path="url(#badgeclip)" preserveAspectRatio="xMidYMid slice"/>
+    <text y="78" class="stop-l">${HOME.name}</text><text y="102" class="stop-n">${HOME.note}</text></g>`;
 
   /* остановки */
   STOPS.forEach((s, i) => {

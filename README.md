@@ -240,7 +240,7 @@ npm install --no-save playwright && npx playwright install chromium && node test
 
 Архив для флешки — по постоянной ссылке [маленький-караван.рф/sledopyty/zip/](https://маленький-караван.рф/sledopyty/zip/)
 (устроено как у Троши: `sledopyty/zip/latest.json`), запасные: [релиз на GitHub](https://github.com/qwest65/malenkiy-karavan-web/releases/latest/download/Sledopyty-karta.zip)
-и прямая [маленький-караван.рф/sledopyty/Sledopyty-karta-965e0b2f.zip](https://маленький-караван.рф/sledopyty/Sledopyty-karta-965e0b2f.zip).
+и прямая [маленький-караван.рф/sledopyty/Sledopyty-karta-d354912e.zip](https://маленький-караван.рф/sledopyty/Sledopyty-karta-d354912e.zip).
 Исходники ведутся в репозитории [qwest65/newYear](https://github.com/qwest65/newYear) (папка `karta/`) и копируются сюда
 целиком; после любой правки в `sledopyty/` соберите архив заново: `python3 tools/make_sledopyty_zip.py`.
 

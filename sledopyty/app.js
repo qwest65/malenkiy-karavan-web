@@ -232,7 +232,7 @@ function riddle(r) {
 /* ---------- встречи: списки шагов ---------- */
 function buildSteps(mi) {
   const m = MEETINGS[mi], L = [];
-  const head = m.date + ' · ' + m.title;
+  const head = `Встреча ${mi + 1} · ${m.title}`;
   if (m.type === 'stop') {
     const i = STOPS.findIndex(s => s.id === m.stop), s = STOPS[i];
     const base = { opened: i, target: i, at: PTS[i] };
@@ -246,7 +246,7 @@ function buildSteps(mi) {
     L.push({ cap: 'Знакомьтесь!', map: base, run: () => names(s) });
     L.push({ cap: 'Отмечаем на карте', map: { opened: i + 1, walk: i, fresh: true }, run: () => setScene('', false) });
     L.push({ cap: s.place, map: { opened: i + 1, at: s }, run: () => stopCard(s, m.question) });
-    L.push({ cap: '', map: { opened: i + 1, at: s }, run: () => ending('Спасибо, следопыты! Иду дальше по тропинке!', nextM ? `Следующее письмо придёт ${nextM.date}` : '') });
+    L.push({ cap: '', map: { opened: i + 1, at: s }, run: () => ending('Спасибо, следопыты! Иду дальше по тропинке!', nextM ? 'Ждите новое письмо от Троши!' : '') });
   } else if (m.type === 'check') {
     const all = { opened: 6, at: STOPS[5] };
     L.push({ cap: head, sub: 'Вся карта открыта!', map: all, run: () => setScene('', false) });
@@ -254,10 +254,10 @@ function buildSteps(mi) {
     L.push({ cap: 'Карточки перепутались!', map: all, run: scatter });
     L.push({ cap: 'Разложим карточки по местам', map: all, run: board });
     RIDDLES.forEach((r, k) => L.push({ cap: `Узнай по трём приметам · ${k + 1}`, map: all, run: () => riddle(r) }));
-    L.push({ cap: '', map: all, run: () => ending('Маршрут проверен! Карта готова к экскурсии.', 'В четверг вы станете экскурсоводами') });
+    L.push({ cap: '', map: all, run: () => ending('Маршрут проверен! Карта готова к экскурсии.', 'Скоро вы станете экскурсоводами') });
   } else {
     const all = { opened: 6, at: HOME };
-    L.push({ cap: head, sub: m.family ? '14 января · Старый Новый год' : 'Покажем карту друзьям', map: all, run: () => setScene('', false) });
+    L.push({ cap: head, sub: m.family ? 'Семейная встреча' : 'Покажем карту друзьям', map: all, run: () => setScene('', false) });
     L.push({ cap: 'Письмо от Троши', map: all, run: () => envelope(null, false) });
     STOPS.forEach((s, i) => {
       L.push({ cap: `Остановка ${i + 1} · ${s.place}`, map: { opened: 6, walk: i, focus: i }, run: () => setScene('', false) });
@@ -265,7 +265,7 @@ function buildSteps(mi) {
     });
     L.push({ cap: '', map: { opened: 6, at: STOPS[5] }, run: () => m.family
       ? ending('Спасибо, следопыты! Вы — настоящие проводники!', '«Нить единства»: передаём клубок и говорим, что хотим запомнить')
-      : ending('Вы настоящие экскурсоводы!', 'Нарисуйте приглашения мамам и папам — ждём их 14 января') });
+      : ending('Вы настоящие экскурсоводы!', 'Нарисуйте приглашения мамам и папам — ждём их в гости!') });
   }
   return L;
 }
@@ -292,7 +292,7 @@ function showMenu() {
   menuL.innerHTML = `<h1>Следопыты Нового года</h1><div class="sub">Карта путешествия с верблюжонком Трошей · выберите встречу</div>
     <div class="grid">${MEETINGS.map((m, i) => {
       const ic = m.type === 'stop' ? symbolSVG(stopById(m.stop).clue, 70) : m.type === 'check' ? '🧩' : m.family ? '🧶' : '🗺️';
-      return `<div class="tile ${done.includes(i) ? 'done' : ''} ${i === nextI ? 'next' : ''}" data-i="${i}"><div class="ic">${ic}</div><div><div class="n">${i + 1}. ${m.date}, ${m.day}</div><div class="t">${m.title}</div></div></div>`;
+      return `<div class="tile ${done.includes(i) ? 'done' : ''} ${i === nextI ? 'next' : ''}" data-i="${i}"><div class="ic">${ic}</div><div><div class="n">Встреча ${i + 1}</div><div class="t">${m.title}</div></div></div>`;
     }).join('')}</div>
     <div class="tools"><a href="letters.html" target="_blank">✉ Письма Троши для печати</a><a href="a4.html" target="_blank">🖨 Карта-письмо А4 для семей</a><button id="reset">Снять отметки ✓</button></div>
     <img class="tr" src="assets/trosha_neutral.png" alt="">

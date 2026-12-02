@@ -32,7 +32,7 @@
 document.getElementById('out').innerHTML = MEETINGS.map((m, i) => {
   const s = m.type === 'stop' ? stopById(m.stop) : null;
   return `<div class="letter"><div class="head"><img src="assets/trosha_badge.png" alt="">
-    <div><div class="d">Встреча ${i + 1} · ${m.date}, ${m.day}</div><div class="t">Письмо от Троши</div></div></div>
+    <div><div class="d">Встреча ${i + 1} · ${m.title}</div><div class="t">Письмо от Троши</div></div></div>
     ${s ? `<div class="sym">${symbolSVG(s.clue, 150)}</div>` : ''}
     <p>${LETTERS[i]}</p><div class="sign">${SIGNS[i]}</div>
     <div class="clue">${s ? `В конверт вложить: <b>${s.clueName.toLowerCase()}</b>. На карте отметка появится после того, как дети объяснят, по какой подсказке узнали героев: ${s.ded} и ${s.girl} (${s.place}).`
